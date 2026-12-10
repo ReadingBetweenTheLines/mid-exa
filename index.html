@@ -784,7 +784,7 @@
                 gap: 7px
             }
 
-            .steps button {
+            .steps .step {
                 padding: 8px 4px;
                 min-height: 43px;
                 font-size: 13px;
@@ -794,13 +794,13 @@
                 gap: 5px
             }
 
-            .steps button[aria-current="step"] {
+            .steps .step[aria-current="step"] {
                 border-color: var(--accent);
                 color: var(--accent);
                 background: #17433f
             }
 
-            .steps button[data-written="true"] .step-mark {
+            .steps .step[data-written="true"] .step-mark {
                 color: var(--accent)
             }
 
@@ -868,7 +868,7 @@
                     gap: 4px
                 }
 
-                .steps button {
+                .steps .step {
                     font-size: 12px;
                     min-height: 38px
                 }
@@ -1130,21 +1130,21 @@
                 gap: 7px
             }
 
-            .steps button {
+            .steps .step {
                 border-radius: 11px;
                 background: #1d263c;
                 min-height: 44px;
                 font-size: 14px
             }
 
-            .steps button[aria-current="step"] {
+            .steps .step[aria-current="step"] {
                 background: #283d48;
                 border-color: var(--accent);
                 color: var(--accent);
                 box-shadow: inset 0 0 0 1px #8ce9d226
             }
 
-            .steps button[data-written="true"]:not([aria-current]) {
+            .steps .step[data-written="true"]:not([aria-current]) {
                 border-color: #3e6f69
             }
 
@@ -1464,7 +1464,7 @@
                     gap: 5px
                 }
 
-                .steps button {
+                .steps .step {
                     min-height: 44px;
                     font-size: 13px;
                     padding: 5px 2px
@@ -1816,26 +1816,26 @@
                 background: linear-gradient(90deg,#7851d1,#b18be9)
             }
 
-            .steps button {
+            .steps .step {
                 background: #f6f4fa;
                 border-color: #e6e0ef;
                 color: #5c5371
             }
 
-            .steps button[aria-current="step"] {
+            .steps .step[aria-current="step"] {
                 background: #e9dfff;
                 border-color: #8055d3;
                 color: #542aa8;
                 box-shadow: inset 0 0 0 1px #8055d31a
             }
 
-            .steps button[data-written="true"]:not([aria-current]) {
+            .steps .step[data-written="true"]:not([aria-current]) {
                 background: #eaf7ee;
                 border-color: #b9dfc6;
                 color: #236842
             }
 
-            .steps button[data-written="true"] .step-mark {
+            .steps .step[data-written="true"] .step-mark {
                 color: #236842
             }
 
@@ -2001,7 +2001,7 @@
                     grid-template-columns:repeat(5,minmax(0,1fr))
                 }
 
-                .steps button {
+                .steps .step {
                     min-height: 44px
                 }
             }
@@ -2276,6 +2276,69 @@
             .editor textarea {
                 tab-size: 4
             }
+
+            .steps .step {
+                border: 1px solid #e6e0ef;
+                border-radius: 10px;
+                font-weight: 700;
+                cursor: default;
+                user-select: none;
+                opacity: 1;
+                min-width: 0
+            }
+
+            .steps .step[data-locked="true"] {
+                background: #eaf7ee;
+                border-color: #b9dfc6;
+                color: #236842
+            }
+
+            .steps .step[data-locked="true"] .step-mark {
+                color: #236842
+            }
+
+            .steps .step[data-future="true"] {
+                color: #9c92ad;
+                background: #f7f5fa
+            }
+
+            #advanceConfirm .panel {
+                max-width: 460px;
+                width: min(100%,460px);
+                max-height: 90dvh;
+                overflow: auto
+            }
+
+            #advanceConfirm .actions {
+                display: flex;
+                gap: 10px;
+                flex-wrap: wrap
+            }
+
+            #advanceConfirm .actions button {
+                flex: 1;
+                min-height: 48px
+            }
+
+            #advanceConfirm h2 {
+                margin-top: 6px
+            }
+
+            #advanceConfirm .notice {
+                margin: 12px 0;
+                background: #fff0dc;
+                border-color: #f1d0a6;
+                color: #784a24
+            }
+
+            #advanceConfirm .stage-lock-symbol {
+                font-size: 26px
+            }
+
+            .nav-bottom #nextQuestion,.nav-bottom #submit {
+                flex: 1;
+                max-width: 100%
+            }
         </style>
     </head>
     <body>
@@ -2297,7 +2360,7 @@
                 <div class="tag" style="display:inline-block">UJIAN PRAKTIK · INFORMATIKA</div>
                 <h2>Mulai ujian HTML</h2>
                 <p id="testModeNotice" class="notice" hidden>MODE UJI COBA · Setelah hasil diterima server, Anda dapat memulai sesi baru. Setiap sesi tercatat terpisah.</p>
-                <p>Isi identitas, lalu bangun satu halaman HTML secara bertahap melalui sepuluh soal. Kode soal sebelumnya diteruskan ke soal baru.</p>
+                <p>Isi identitas, lalu bangun satu halaman HTML secara bertahap melalui sepuluh soal. Kode soal sebelumnya diteruskan ke soal baru. Setelah menekan Selanjutnya dan mengonfirmasi, jawaban soal tersebut dikunci. Anda tidak dapat kembali atau melompati soal.</p>
                 <form id="loginForm" autocomplete="off">
                     <label for="student">Nama lengkap</label>
                     <input id="student" required maxlength="100" placeholder="Nama lengkap siswa" autocomplete="off" spellcheck="false">
@@ -2332,7 +2395,7 @@
                 <section class="panel question-nav" aria-label="Navigasi soal">
                     <div class="row-head">
                         <strong id="questionProgress">Soal 1 dari 10</strong>
-                        <span id="answerProgress" class="subtle">0/10 kode diubah</span>
+                        <span id="answerProgress" class="subtle">0/10 soal dikunci</span>
                     </div>
                     <div class="progress-track" aria-hidden="true">
                         <div id="progressFill" style="width:0%"></div>
@@ -2434,8 +2497,7 @@
                     </div>
                 </div>
                 <div class="nav-bottom">
-                    <button id="previousQuestion" type="button">← Sebelumnya</button>
-                    <span class="subtle">Kode diteruskan ke soal baru dan disimpan otomatis.</span>
+                    <span class="subtle">Jawaban dikunci setiap kali lanjut. Tidak bisa kembali.</span>
                     <button id="nextQuestion" type="button" class="primary">Selanjutnya →</button>
                     <button id="submit" class="primary" type="button">Selesaikan ujian</button>
                 </div>
@@ -2450,7 +2512,7 @@
                     <summary>Panduan &amp; aturan ujian</summary>
                     <div class="help-body">
                         <div class="notice" id="rules">Ketik sendiri kode Anda. Tag penutup dibuat otomatis saat tag pembuka selesai diketik. Enter membuat indentasi otomatis (4 spasi). Hanya satu URL lengkap (https:// atau http://) yang boleh ditempel di editor. Salin, potong, tempel kode/teks lain, dan seret teks diblokir. Tautan video dan gambar yang didukung dibuka di pemutar dalam Preview. Situs lain dapat terbuka di tab baru. Perpindahan tab/aplikasi atau keluar halaman terdeteksi dicatat dan memicu penguncian sementara. Pemilih file resmi memiliki toleransi terbatas. Catatan bukan bukti pasti kecurangan dan tidak otomatis mengurangi nilai. Hasil dinilai oleh guru.</div>
-                        <p class="review-note">Kerjakan soal secara berurutan. Kode diteruskan saat membuka soal baru. Soal yang sudah dibuka menyimpan versinya sendiri; perubahan pada soal lama tidak menimpa pekerjaan berikutnya. Tanda ✓ berarti kode berbeda dari kode awal soal, bukan jawaban benar.</p>
+                        <p class="review-note">Kerjakan soal secara berurutan. Setelah konfirmasi Selanjutnya, jawaban soal aktif dikunci dan tidak dapat dibuka kembali. Kode tetap diteruskan ke soal berikutnya, tetapi perubahan selanjutnya tidak mengubah salinan jawaban yang sudah dikunci. Tanda ✓ berarti soal sudah dikunci, bukan jawaban benar.</p>
                     </div>
                 </details>
             </section>
@@ -2513,6 +2575,22 @@
                 </div>
             </div>
         </div>
+        <div id="advanceConfirm" class="modal" role="dialog" aria-modal="true" aria-labelledby="advanceTitle" aria-describedby="advanceMessage" hidden>
+            <div class="panel">
+                <div class="stage-lock-symbol" aria-hidden="true">&#128274;</div>
+                <h2 id="advanceTitle">Kunci jawaban dan lanjut?</h2>
+                <p id="advanceMessage"></p>
+                <div class="notice">
+                    <strong>Anda tidak dapat kembali ke soal ini.</strong>
+                    <p>Jawaban soal ini akan disimpan dan dikunci untuk penilaian. Kode yang sama diteruskan ke soal berikutnya. Perubahan setelahnya tidak akan mengubah jawaban yang sudah dikunci.</p>
+                </div>
+                <p id="advanceUnedited" hidden>Belum ada perubahan kode pada soal ini. Pastikan jawaban Anda sudah sesuai sebelum melanjutkan.</p>
+                <div class="actions">
+                    <button id="advanceCancel" type="button">Periksa kembali</button>
+                    <button id="advanceYes" class="primary" type="button">Kunci &amp; lanjut</button>
+                </div>
+            </div>
+        </div>
         <section id="exitLock" role="dialog" aria-modal="true" aria-labelledby="exitLockTitle" tabindex="-1" hidden>
             <div class="lock-card">
                 <div class="lock-symbol" aria-hidden="true">&#128274;</div>
@@ -2532,7 +2610,7 @@
             const CONFIG = {
                 id: 'pab5-html-viii-002',
                 title: 'Ujian praktik HTML: Teks, daftar, warna, tautan dan multimedia',
-                intro: 'Bangun satu halaman HTML secara bertahap. Kerangka dasar tersedia pada awal ujian. Semua soal memakai satu dokumen HTML. Kode yang sedang dikerjakan tetap sama ketika berpindah soal; tambahkan atau perbaiki kode sesuai instruksi. Ketik kode sendiri, gunakan judul halaman yang sesuai, dan periksa hasil melalui Preview. Gunakan gambar, video dan URL yang diizinkan guru.',
+                intro: 'Bangun satu halaman HTML secara bertahap. Kerangka dasar tersedia pada awal ujian. Semua soal memakai satu dokumen HTML. Kode diteruskan ke soal berikutnya setelah jawaban soal aktif dikunci. Tidak dapat kembali atau melompati soal. Tambahkan atau perbaiki kode sesuai instruksi; salinan jawaban sebelumnya tetap terkunci. Ketik kode sendiri, gunakan judul halaman yang sesuai, dan periksa hasil melalui Preview. Gunakan gambar, video dan URL yang diizinkan guru.',
                 tasks: [["Membuat judul", "Buat satu judul utama yang terlihat pada halaman web, dengan tema bebas.", 10], ["Membuat paragraf", "Tambahkan satu paragraf berisi minimal dua kalimat tentang diri sendiri, hobi, atau sekolah.", 10], ["Membuat daftar", "Tambahkan daftar bernomor atau berpoin yang berisi minimal tiga item.", 10], ["Mengubah warna latar belakang", "Ubah warna latar belakang seluruh halaman web menjadi warna selain putih.", 10], ["Mengubah warna teks", "Ubah warna teks judul atau paragraf menjadi warna selain hitam. Pastikan teks tetap mudah dibaca.", 10], ["Membuat tautan video", "Buat tautan teks bertuliskan \"Tonton Video\" yang mengarah ke video yang valid, misalnya YouTube atau URL video langsung.", 10], ["Membuat tautan gambar", "Buat tautan teks bertuliskan \"Lihat Gambar\" yang mengarah ke file gambar yang valid. Gunakan URL gambar langsung atau file gambar yang diunggah.", 10], ["Membuat kotak", "Buat satu kotak berisi teks pendek. Beri warna latar belakang yang berbeda dari halaman dan atur jarak di dalam kotak agar teks mudah dibaca.", 10], ["Menampilkan gambar di dalam kotak", "Tampilkan satu gambar di dalam kotak yang dibuat pada soal 8. Gunakan gambar yang diunggah atau URL gambar langsung. Atur ukuran gambar agar sesuai dengan kotak.", 10], ["Menampilkan video di dalam kotak", "Tambahkan satu video di dalam kotak yang sama tanpa menghapus gambar. Video harus dapat diputar langsung dan memiliki kontrol pemutaran. Gunakan file video yang diunggah atau URL langsung file video yang didukung browser, bukan tautan halaman YouTube.", 10]]
             };
             // Template dasar hanya diberikan ketika siswa memulai ujian baru.
@@ -2925,6 +3003,8 @@
                     }
                 }
                 ensureStageEdited(s);
+                if (!s.submittedAt)
+                    s.sequential = true;
                 return s
             }
             function initializeQuestion(s, i) {
@@ -2964,11 +3044,6 @@
                 s.baselines[i] = code;
                 s.current = i;
             }
-            function canOpen(i) {
-                if (state.submittedAt)
-                    return state.baselines[i] !== null;
-                return state.baselines[i] !== null || i <= state.current || i === state.current + 1 || i === 0 || state.baselines[i - 1] !== null
-            }
             function fileName(i) {
                 return 'soal-' + String(i + 1).padStart(2, '0') + '.html'
             }
@@ -2993,17 +3068,15 @@
                 const steps = $('questionSteps');
                 steps.replaceChildren();
                 CONFIG.tasks.slice(0, state?.legacyCompletedSix ? 6 : CONFIG.tasks.length).forEach( (_, i) => {
-                    const button = document.createElement('button');
-                    button.type = 'button';
-                    button.setAttribute('aria-label', 'Soal ' + (i + 1));
+                    const step = document.createElement('div');
+                    step.className = 'step';
                     const n = document.createElement('span');
                     n.textContent = i + 1;
                     const mark = document.createElement('span');
                     mark.className = 'step-mark';
                     mark.setAttribute('aria-hidden', 'true');
-                    button.append(n, mark);
-                    button.onclick = () => goQuestion(i);
-                    steps.append(button)
+                    step.append(n, mark);
+                    steps.append(step)
                 }
                 )
             }
@@ -3012,24 +3085,25 @@
                     return;
                 const i = state.current
                   , n = exportCount()
-                  , count = state.answers.slice(0, n).filter( (_, j) => changed(j)).length;
+                  , locked = state.submittedAt ? n : i;
                 $('questionProgress').textContent = 'Soal ' + (i + 1) + ' dari ' + n;
-                $('answerProgress').textContent = count + '/' + n + ' kode diubah';
-                $('progressFill').style.width = (count / n * 100) + '%';
+                $('answerProgress').textContent = locked + '/' + n + ' soal dikunci';
+                $('progressFill').style.width = (locked / n * 100) + '%';
                 [...$('questionSteps').children].forEach( (b, j) => {
-                    const done = changed(j);
-                    b.disabled = !canOpen(j);
+                    const done = j < locked
+                      , active = j === i && !state.submittedAt;
+                    b.dataset.locked = String(done);
                     b.dataset.written = String(done);
-                    if (j === i)
+                    b.dataset.future = String(j > i && !state.submittedAt);
+                    if (active)
                         b.setAttribute('aria-current', 'step');
                     else
                         b.removeAttribute('aria-current');
-                    b.querySelector('.step-mark').textContent = done ? '✓' : b.disabled ? '–' : '·';
-                    b.setAttribute('aria-label', 'Soal ' + (j + 1) + (done ? ', kode sudah diubah' : ', belum ada perubahan kode'))
+                    b.querySelector('.step-mark').textContent = done ? '✓' : active ? '·' : '–';
+                    b.setAttribute('aria-label', 'Soal ' + (j + 1) + (done ? ', terkunci' : active ? ', sedang dikerjakan' : ', belum tersedia'))
                 }
                 );
-                $('previousQuestion').disabled = i === 0;
-                $('nextQuestion').hidden = i === n - 1;
+                $('nextQuestion').hidden = i === n - 1 || Boolean(state.submittedAt);
                 $('submit').hidden = Boolean(state.submittedAt) || i !== n - 1
             }
             function showQuestion(keepEditor=false) {
@@ -3044,7 +3118,7 @@
                 $('questionDescription').textContent = description;
                 $('questionPoints').textContent = (state.legacyCompletedSix ? (i < 4 ? 15 : 20) : points) + ' poin';
                 $('fileName').textContent = 'index.html';
-                $('carryNote').textContent = 'Semua soal menggunakan satu kode HTML. Pindah soal tidak mengubah kode yang sedang Anda kerjakan.';
+                $('carryNote').textContent = 'Kode diteruskan ke soal berikutnya. Setelah dikunci, jawaban soal ini tidak dapat dibuka atau dinilai ulang berdasarkan perubahan kode berikutnya.';
                 if (!keepEditor) {
                     editor.value = state.answers[i];
                     editor.scrollTop = 0;
@@ -3060,24 +3134,82 @@
                 updateEditor();
                 updateNavigation()
             }
-            function goQuestion(i) {
-                if (!isActive() || i < 0 || i >= exportCount() || i === state.current || !canOpen(i))
+            let pendingAdvance = null;
+            function closeAdvance(restoreFocus=true) {
+                pendingAdvance = null;
+                $('advanceConfirm').hidden = true;
+                document.querySelector('main.wrap').inert = isExitLocked();
+                if (restoreFocus && !isExitLocked())
+                    $('nextQuestion').focus({
+                        preventScroll: true
+                    })
+            }
+            function requestAdvance() {
+                if (!isActive() || mediaBusy || state.current >= exportCount() - 1 || pendingAdvance !== null)
                     return;
                 captureCode();
                 if (!persist())
                     return;
-                carryCurrentCode(state, i);
-                if (!persist())
-                    warn('Posisi soal gagal disimpan. Jangan tutup halaman.');
+                pendingAdvance = state.current;
+                editor.blur();
+                $('advanceMessage').textContent = 'Soal ' + (state.current + 1) + ' akan dikunci. Lanjut ke soal ' + (state.current + 2) + '?';
+                $('advanceUnedited').hidden = changed(state.current);
+                document.querySelector('main.wrap').inert = true;
+                $('advanceConfirm').hidden = false;
+                $('advanceCancel').focus();
+            }
+            function commitAdvance() {
+                if (!isActive() || mediaBusy || pendingAdvance === null || pendingAdvance !== state.current || state.current >= exportCount() - 1)
+                    return;
+                captureCode();
+                const i = state.current
+                  , next = i + 1
+                  , backup = {
+                    answer: state.answers[next],
+                    baseline: state.baselines[next],
+                    edited: state.stageEdited[next],
+                    events: state.events.length
+                };
+                // The active slot becomes immutable through the app; the next slot is a copy.
+                state.events.push({
+                    type: 'question_locked',
+                    at: iso(),
+                    question: i + 1
+                });
+                carryCurrentCode(state, next);
+                state.stageEdited[next] = false;
+                if (!persist()) {
+                    state.current = i;
+                    state.answers[next] = backup.answer;
+                    state.baselines[next] = backup.baseline;
+                    state.stageEdited[next] = backup.edited;
+                    state.events.length = backup.events;
+                    closeAdvance();
+                    updateNavigation();
+                    warn('Jawaban belum dapat dikunci karena penyimpanan gagal. Tetap di soal ini dan hubungi guru.');
+                    return;
+                }
+                closeAdvance(false);
                 showQuestion(true);
-                // Leave editor text, cursor, scroll, and preview intact.
+                updateCount();
                 $('instructions').scrollIntoView({
                     block: 'start',
                     behavior: 'instant'
                 });
             }
-            $('previousQuestion').onclick = () => goQuestion(state.current - 1);
-            $('nextQuestion').onclick = () => goQuestion(state.current + 1);
+            $('nextQuestion').onclick = requestAdvance;
+            $('advanceCancel').onclick = () => closeAdvance();
+            $('advanceYes').onclick = commitAdvance;
+            $('advanceConfirm').addEventListener('keydown', e => {
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    closeAdvance()
+                } else if (e.key === 'Tab') {
+                    e.preventDefault();
+                    (document.activeElement === $('advanceCancel') ? $('advanceYes') : $('advanceCancel')).focus()
+                }
+            }
+            );
             function showExam() {
                 if (state.submittedAt) {
                     showCompletion();
@@ -3571,6 +3703,8 @@
                 document.body.classList.toggle('exit-locked', on);
                 document.querySelector('main.wrap').inert = on;
                 $('confirm').hidden = true;
+                if (pendingAdvance !== null)
+                    closeAdvance(false);
                 editor.readOnly = on || Boolean(state?.submittedAt);
                 $('editState').textContent = editor.readOnly ? 'TERKUNCI' : 'EDIT';
                 if (on) {
@@ -3973,6 +4107,7 @@
                     answers: CONFIG.tasks.map( () => STARTER_HTML),
                     baselines: CONFIG.tasks.map( (_, i) => i === 0 ? STARTER_HTML : null),
                     stageEdited: CONFIG.tasks.map( () => false),
+                    sequential: true,
                     current: 0,
                     startedAt: iso(),
                     updatedAt: iso(),
@@ -4006,11 +4141,11 @@
             }
             ;
             $('submit').onclick = () => {
-                if (!isActive() || mediaBusy)
+                if (!isActive() || mediaBusy || state.current !== exportCount() - 1)
                     return;
                 captureCode();
                 const missing = state.answers.map( (a, i) => changed(i) ? null : i + 1).filter(n => n !== null);
-                $('finishSummary').textContent = missing.length ? 'Soal yang belum pernah diedit saat aktif: ' + missing.join(', ') + '. Perpindahan soal saja tidak dihitung sebagai edit. Indikator ini bukan nilai; guru menilai hasil akhir. Anda dapat kembali untuk melengkapi atau tetap mengakhiri ujian.' : 'Semua soal pernah diedit. Periksa apakah semua hasil tetap ada pada kode akhir.';
+                $('finishSummary').textContent = missing.length ? 'Soal yang belum pernah diedit saat aktif: ' + missing.join(', ') + '. Perpindahan soal saja tidak dihitung sebagai edit. Indikator ini bukan nilai. Soal sebelumnya sudah dikunci; Anda hanya dapat memeriksa soal terakhir atau mengakhiri ujian.' : 'Semua soal pernah diedit. Periksa soal terakhir dan hasil akhir sebelum mengunci jawaban.';
                 $('confirm').hidden = false;
                 $('cancel').focus()
             }
@@ -4029,12 +4164,22 @@
                 if (!isActive() || mediaBusy || state.current !== exportCount() - 1)
                     return;
                 captureCode();
+                state.events.push({
+                    type: 'question_locked',
+                    at: iso(),
+                    question: state.current + 1
+                });
                 state.submittedAt = iso();
                 const saved = persist();
+                if (!saved) {
+                    state.submittedAt = null;
+                    state.events.pop();
+                    $('confirm').hidden = true;
+                    warn('Status selesai belum dapat disimpan. Tetap di halaman ini dan hubungi guru.');
+                    return;
+                }
                 $('confirm').hidden = true;
                 showCompletion();
-                if (!saved)
-                    warn('Status selesai belum tersimpan. Unduh laporan sekarang sebelum menutup halaman.');
                 $('completionTitle').focus({
                     preventScroll: true
                 })
@@ -4046,6 +4191,7 @@
             function reportText() {
                 const tasks = CONFIG.tasks.slice(0, exportCount()).map( (t, i) => state.legacyCompletedSix ? [t[0], t[1], i < 4 ? 15 : 20] : t);
                 const labels = {
+                    question_locked: 'Jawaban soal dikunci',
                     copy: 'Percobaan salin',
                     cut: 'Percobaan potong',
                     paste: 'Percobaan tempel',
@@ -4069,7 +4215,7 @@
                     exit_lock_started: 'Penguncian dimulai',
                     exit_lock_finished: 'Penguncian selesai'
                 };
-                const report = ['LAPORAN UJIAN PRAKTIK HTML — KELAS VIII', 'ID ujian: ' + CONFIG.id, 'Nama: ' + state.name, 'Kelas: ' + state.className, 'ID sesi: ' + (state.cloudAttempt ? 'EX-' + state.cloudAttempt : 'belum tersinkron'), 'Mulai (ISO): ' + state.startedAt, 'Selesai (ISO): ' + state.submittedAt, 'Jumlah catatan aktivitas: ' + state.events.length, 'Sinkronisasi server: ' + (state.cloudFinalAck ? 'terkonfirmasi' : 'belum terkonfirmasi'), 'Catatan bukan bukti pasti kecurangan. Kejadian teknis dan pemulihan tidak menambah peringatan anti-keluar. Status online bukan bukti bahwa internet berfungsi. Periksa konteks bersama siswa.', '', '===== RUBRIK PENILAIAN GURU =====', ...tasks.map( ([title,description,points], i) => (i + 1) + '. ' + title + ' (maks. ' + points + ' poin): ' + description), 'Total maksimal: ' + tasks.reduce( (sum, task) => sum + task[2], 0) + ' poin.', '', ...state.events.map(e => e.at + ' | ' + (e.question ? 'Soal ' + e.question + ' | ' : '') + (labels[e.type] || e.type) + (e.detail ? ' | ' + e.detail : '')), '', '===== KODE HTML SISWA (SALINAN TERAKHIR SAAT SETIAP SOAL AKTIF) =====', ...state.answers.slice(0, exportCount()).flatMap( (code, i) => ['', '--- SOAL ' + (i + 1) + ': ' + CONFIG.tasks[i][0] + ' ---', changed(i) ? 'Status: kode pernah diedit saat soal aktif' : 'Status: belum ada edit saat soal aktif', code]), ...(state.legacyCode !== undefined ? ['', '===== CADANGAN KODE VERSI LAMA =====', state.legacyCode] : []), '', '===== AKHIR KODE =====', '', '===== FILE MEDIA =====', ...assets.map(a => a.path + ' | ' + a.original + ' | ' + a.blob.size + ' byte')].join('\n');
+                const report = ['LAPORAN UJIAN PRAKTIK HTML — KELAS VIII', 'ID ujian: ' + CONFIG.id, 'Nama: ' + state.name, 'Kelas: ' + state.className, 'ID sesi: ' + (state.cloudAttempt ? 'EX-' + state.cloudAttempt : 'belum tersinkron'), 'Mulai (ISO): ' + state.startedAt, 'Selesai (ISO): ' + state.submittedAt, 'Jumlah catatan aktivitas: ' + state.events.length, 'Sinkronisasi server: ' + (state.cloudFinalAck ? 'terkonfirmasi' : 'belum terkonfirmasi'), 'Catatan bukan bukti pasti kecurangan. Kejadian teknis dan pemulihan tidak menambah peringatan anti-keluar. Status online bukan bukti bahwa internet berfungsi. Periksa konteks bersama siswa.', '', '===== RUBRIK PENILAIAN GURU =====', ...tasks.map( ([title,description,points], i) => (i + 1) + '. ' + title + ' (maks. ' + points + ' poin): ' + description), 'Total maksimal: ' + tasks.reduce( (sum, task) => sum + task[2], 0) + ' poin.', '', ...state.events.map(e => e.at + ' | ' + (e.question ? 'Soal ' + e.question + ' | ' : '') + (labels[e.type] || e.type) + (e.detail ? ' | ' + e.detail : '')), '', '===== KODE HTML SISWA (SALINAN JAWABAN PER SOAL) =====', ...state.answers.slice(0, exportCount()).flatMap( (code, i) => ['', '--- SOAL ' + (i + 1) + ': ' + CONFIG.tasks[i][0] + ' ---', changed(i) ? 'Status: kode pernah diedit saat soal aktif' : 'Status: belum ada edit saat soal aktif', code]), ...(state.legacyCode !== undefined ? ['', '===== CADANGAN KODE VERSI LAMA =====', state.legacyCode] : []), '', '===== AKHIR KODE =====', '', '===== FILE MEDIA =====', ...assets.map(a => a.path + ' | ' + a.original + ' | ' + a.blob.size + ' byte')].join('\n');
                 return report
             }
             function downloadReport() {
@@ -4375,6 +4521,7 @@
                 return {
                     exam: CONFIG.id,
                     protocol: 2,
+                    sequential: state.sequential === true,
                     token: state.cloudToken,
                     attempt: state.cloudAttempt,
                     rev: state.cloudRev,
@@ -4462,7 +4609,7 @@
                         clearTimeout(timer)
                     }
                     if (!r.ok) {
-                        if (['SESSION_CONFLICT', 'BAD_IDENTITY', 'SETUP_REQUIRED', 'SESSION_LIMIT', 'IDENTITY_MISMATCH', 'ATTEMPT_CONFLICT', 'ALREADY_SUBMITTED', 'STALE_REVISION', 'DATA_LIMIT', 'PAYLOAD_LIMIT', 'BAD_REQUEST'].includes(r.error)) {
+                        if (['SESSION_CONFLICT', 'BAD_IDENTITY', 'SETUP_REQUIRED', 'SESSION_LIMIT', 'IDENTITY_MISMATCH', 'ATTEMPT_CONFLICT', 'ALREADY_SUBMITTED', 'STALE_REVISION', 'DATA_LIMIT', 'PAYLOAD_LIMIT', 'BAD_REQUEST', 'LOCKED_STAGE', 'SEQUENTIAL_REQUIRED'].includes(r.error)) {
                             cloudHalted = true;
                             cloudText('Ditolak: ' + r.error + '. Hubungi guru; data lokal tetap ada.');
                             return
